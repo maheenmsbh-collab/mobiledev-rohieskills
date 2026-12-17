@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'bindings/splash_binding.dart';
+import 'bindings/task_binding.dart';
+import 'screens/add_task_page.dart';
+import 'screens/splash_page.dart';
+import 'screens/task_list_page.dart';
+
 void main() {
   runApp(MyApp());
-}
-
-
-class PasswordController extends GetxController {
-  var isVisible = false.obs;
-
-  void toggle() {
-    isVisible.value = !isVisible.value;
-  }
 }
 
 class MyApp extends StatelessWidget {
@@ -19,65 +16,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginPage(),
-    );
-  }
-}
-
-
-class LoginPage extends StatelessWidget {
-
-  final PasswordController controller = Get.put(PasswordController());
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.amber,
-        title: Text("GetX Practice"),
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              "Login",
-              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 30),
-
-            TextField(
-              decoration: InputDecoration(
-                labelText: "Name",
-                border: OutlineInputBorder(),
-              ),
-            ),
-            SizedBox(height: 20),
-
-
-            Obx(() {
-              return TextField(
-                obscureText: !controller.isVisible.value,
-                decoration: InputDecoration(
-                  labelText: "Password",
-                  border: OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      controller.isVisible.value
-                          ? Icons.visibility
-                          : Icons.visibility_off,
-                    ),
-                    onPressed: () {
-                      controller.toggle();
-                    },
-                  ),
-                ),
-              );
-            }),
-          ],
-        ),
-      ),
+      initialRoute: '/splash',
+      getPages: [
+        GetPage(name: '/splash', page: () => SplashPage(), binding: SplashBinding()),
+        GetPage(name: '/home', page: () => TaskListPage(), binding: TaskBinding()),
+        GetPage(name: '/add', page: () => AddTaskPage()),
+      ],
     );
   }
 }
